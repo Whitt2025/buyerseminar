@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUY SMART. OWN BETTER. — A Homeownership Strategy Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --navy:       #1A2B4A;
+  --navy-dk:    #101E35;
+  --navy-mid:   #1E3358;
+  --gold:       #C4973A;
+  --gold-lt:    #DDB960;
+  --white:      #FFFFFF;
+  --off-white:  #F4F2ED;
+  --text:       #1A1A24;
+  --text-mid:   #4A4A5C;
+  --text-lt:    #8A8A9C;
+  --border:     rgba(26,43,74,0.12);
+  --gold-fade:  rgba(196,151,58,0.15);
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── TYPOGRAPHY SCALE ───────────────────────────────────── */
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.display {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  line-height: 1.08;
+}
+.serif { font-family: 'Playfair Display', serif; }
+
+/* ─── NAV ────────────────────────────────────────────────── */
+.nav {
+  background: var(--navy-dk);
+  border-bottom: 1px solid rgba(196,151,58,0.25);
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.nav-brand { display: flex; flex-direction: column; gap: 2px; }
+.nav-brand-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1.5px;
+}
+.nav-brand-sub {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.nav-btn {
+  background: var(--gold);
+  color: var(--navy-dk);
+  padding: 10px 26px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s;
+  display: inline-block;
+}
+.nav-btn:hover { background: var(--gold-lt); }
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero {
+  background: var(--navy);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 15% 60%, rgba(196,151,58,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 15%, rgba(196,151,58,0.05) 0%, transparent 55%);
+  padding: 96px 48px 88px;
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  opacity: 0.35;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  padding: 8px 20px;
+  border: 1px solid rgba(196,151,58,0.3);
+}
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 6.5vw, 78px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.06;
+  max-width: 860px;
+  margin: 0 auto 30px;
+}
+.hero-headline em {
+  color: var(--gold);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: clamp(16px, 2vw, 19px);
+  color: rgba(255,255,255,0.68);
+  max-width: 580px;
+  margin: 0 auto 52px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy-dk);
+  padding: 18px 52px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+}
+.btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.hero-micro {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ─── EVENT STRIP ────────────────────────────────────────── */
+.event-strip {
+  background: var(--navy-dk);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  padding: 22px 48px;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.ev-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 48px;
+  border-right: 1px solid rgba(196,151,58,0.2);
+}
+.ev-detail:last-child { border-right: none; }
+.ev-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ev-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ─── REFRAME ────────────────────────────────────────────── */
+.reframe {
+  background: var(--off-white);
+  padding: 76px 48px;
+}
+.reframe-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  text-align: center;
+}
+.reframe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  margin: 44px auto 52px;
+  max-width: 960px;
+}
+.reframe-cell {
+  padding: 36px 28px;
+  text-align: left;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.reframe-cell:last-child { border-right: none; }
+.reframe-cell.is-answer { background: var(--navy); }
+.reframe-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-lt);
+  margin-bottom: 10px;
+}
+.reframe-cell.is-answer .reframe-tag { color: var(--gold); }
+.reframe-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.reframe-cell.is-answer .reframe-label { color: var(--white); }
+.reframe-line {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 2.8vw, 30px);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--navy);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.45;
+}
+
+/* ─── OUTCOMES ───────────────────────────────────────────── */
+.outcomes {
+  background: var(--navy);
+  padding: 88px 48px;
+}
+.outcomes-inner { max-width: 1100px; margin: 0 auto; }
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 52px;
+}
+.outcome-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,151,58,0.14);
+  padding: 44px 40px;
+  position: relative;
+  transition: background 0.2s;
+}
+.outcome-card:hover { background: rgba(255,255,255,0.07); }
+.outcome-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: rgba(196,151,58,0.14);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.outcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.outcome-body {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+}
+
+/* ─── DOCTRINE ───────────────────────────────────────────── */
+.doctrine {
+  background: var(--off-white);
+  padding: 88px 48px;
+}
+.doctrine-inner { max-width: 820px; margin: 0 auto; }
+.doctrine-list { margin-top: 44px; }
+.doctrine-item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+.doctrine-item:first-child { border-top: 1px solid var(--border); }
+.doctrine-dash {
+  width: 36px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.doctrine-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+/* ─── AUDIENCE ───────────────────────────────────────────── */
+.audience {
+  background: var(--white);
+  padding: 88px 48px;
+}
+.audience-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.audience-list {
+  list-style: none;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.audience-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.audience-list li::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 13px;
+}
+.promise-card {
+  background: var(--navy);
+  padding: 48px 44px;
+  position: relative;
+}
+.promise-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.promise-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.promise-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 2.3vw, 26px);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.45;
+}
+.promise-sub {
+  margin-top: 26px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.75;
+}
+
+/* ─── HOST SECTION ───────────────────────────────────────── */
+.host-section {
+  background: var(--off-white);
+  padding: 88px 48px;
+}
+.host-inner { max-width: 1040px; margin: 0 auto; }
+
+/* Toggle */
+.toggle-wrap { margin-top: 40px; margin-bottom: 44px; }
+.toggle-note {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-lt);
+  margin-bottom: 12px;
+}
+.toggle-ui {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--white);
+}
+.t-btn {
+  padding: 13px 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-lt);
+  transition: background 0.18s, color 0.18s;
+  border-right: 1px solid var(--border);
+}
+.t-btn:last-child { border-right: none; }
+.t-btn.active {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+/* Host card */
+.host-card {
+  display: grid;
+  grid-template-columns: 108px 1fr 240px;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.host-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--gold);
+}
+.host-avatar-col {
+  background: var(--navy);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 0 40px;
+}
+.host-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--navy-dk);
+}
+.host-info {
+  padding: 40px 40px 40px 36px;
+  border-right: 1px solid var(--border);
+}
+.host-role {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.host-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.host-title {
+  font-size: 14px;
+  color: var(--text-mid);
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.host-bio {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 1.75;
+  max-width: 420px;
+}
+.host-panel-right {
+  background: var(--navy);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.rpanel-block {
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(196,151,58,0.2);
+}
+.rpanel-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  margin-top: auto;
+}
+.rp-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 7px;
+}
+.rp-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.35;
+}
+.rp-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.powered-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.powered-lbl {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.powered-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+
+/* Panel switch */
+.host-panel { }
+.host-panel.hidden { display: none; }
+
+/* ─── FINAL CTA ──────────────────────────────────────────── */
+.final-cta {
+  background: var(--navy);
+  background-image: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(196,151,58,0.09) 0%, transparent 60%);
+  padding: 108px 48px;
+  text-align: center;
+  position: relative;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+}
+.final-cta-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4.5vw, 58px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  max-width: 720px;
+  margin: 16px auto 20px;
+}
+.final-cta-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+  max-width: 520px;
+  margin: 0 auto 52px;
+  line-height: 1.75;
+}
+.final-doctrine {
+  margin-top: 52px;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(255,255,255,0.28);
+  letter-spacing: 0.5px;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.footer {
+  background: var(--navy-dk);
+  border-top: 1px solid rgba(196,151,58,0.18);
+  padding: 44px 48px;
+}
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.footer-brand-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+.footer-brand-system {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 5px;
+}
+.footer-brand-org {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 8px;
+}
+.footer-compliance {
+  font-size: 11px;
+  color: rgba(255,255,255,0.28);
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nav { padding: 0 24px; }
+  .hero { padding: 72px 24px 64px; }
+  .event-strip { padding: 20px 24px; gap: 0; }
+  .ev-detail { padding: 8px 24px; }
+  .reframe { padding: 60px 24px; }
+  .reframe-grid { grid-template-columns: 1fr 1fr; }
+  .reframe-cell:nth-child(2) { border-right: none; }
+  .reframe-cell:nth-child(3) { border-right: 1px solid var(--border); border-top: 1px solid var(--border); }
+  .reframe-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .outcomes { padding: 68px 24px; }
+  .outcomes-grid { grid-template-columns: 1fr; }
+  .doctrine { padding: 68px 24px; }
+  .audience { padding: 68px 24px; }
+  .audience-inner { grid-template-columns: 1fr; gap: 44px; }
+  .host-section { padding: 68px 24px; }
+  .host-card { grid-template-columns: 80px 1fr; }
+  .host-panel-right { grid-column: 1 / -1; }
+  .final-cta { padding: 80px 24px; }
+  .footer { padding: 44px 24px; }
+}
+@media (max-width: 580px) {
+  .reframe-grid { grid-template-columns: 1fr; }
+  .reframe-cell { border-right: none !important; border-top: 1px solid var(--border) !important; }
+  .reframe-cell:first-child { border-top: none !important; }
+  .host-card { grid-template-columns: 1fr; }
+  .host-avatar-col { padding: 32px; flex-direction: row; justify-content: flex-start; gap: 20px; align-items: center; }
+  .t-btn { padding: 12px 18px; font-size: 10px; }
+  .ev-detail { padding: 8px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-brand-main">BUY SMART. OWN BETTER.</div>
+    <div class="nav-brand-sub">The Life-Aligned Home Buying System™</div>
+  </div>
+  <a href="#reserve" class="nav-btn">Reserve Your Seat</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<section class="hero">
+  <span class="hero-eyebrow">A Free Homeownership Strategy Event</span>
+  <h1 class="hero-headline">
+    Most Buyers Are Approved.<br>
+    <em>Very Few Are Actually Ready.</em>
+  </h1>
+  <p class="hero-sub">
+    This is not a mortgage class. This is not a rate presentation. 
+    This is the strategy conversation about homeownership that nobody ever had with you — until now.
+  </p>
+  <a href="#reserve" class="btn-gold">Reserve My Seat — It's Free</a>
+  <span class="hero-micro">Seating is limited &nbsp;·&nbsp; [Event Date] &nbsp;·&nbsp; [Location / Virtual]</span>
+</section>
+
+<!-- ─── EVENT STRIP ───────────────────────────────────────── -->
+<div class="event-strip">
+  <div class="ev-detail">
+    <span class="ev-label">Date</span>
+    <span class="ev-value">[Event Date]</span>
+  </div>
+  <div class="ev-detail">
+    <span class="ev-label">Time</span>
+    <span class="ev-value">[Start Time]</span>
+  </div>
+  <div class="ev-detail">
+    <span class="ev-label">Location</span>
+    <span class="ev-value">[Venue / Virtual]</span>
+  </div>
+  <div class="ev-detail">
+    <span class="ev-label">Investment</span>
+    <span class="ev-value">Free</span>
+  </div>
+</div>
+
+<!-- ─── REFRAME ───────────────────────────────────────────── -->
+<section class="reframe">
+  <div class="reframe-inner">
+    <span class="eyebrow">Let's be clear about what this is</span>
+    <div class="reframe-grid">
+      <div class="reframe-cell">
+        <div class="reframe-tag">Not This</div>
+        <div class="reframe-label">A Mortgage Seminar</div>
+      </div>
+      <div class="reframe-cell">
+        <div class="reframe-tag">Not This</div>
+        <div class="reframe-label">A Rate Presentation</div>
+      </div>
+      <div class="reframe-cell">
+        <div class="reframe-tag">Not This</div>
+        <div class="reframe-label">A First-Time Buyer Class</div>
+      </div>
+      <div class="reframe-cell is-answer">
+        <div class="reframe-tag">This Is</div>
+        <div class="reframe-label">A Strategy Session for Making a 30-Year Decision Well</div>
+      </div>
+    </div>
+    <p class="reframe-line">
+      "30-year decisions are often made in 30-minute conversations.<br>
+      We're going to change that."
+    </p>
+  </div>
+</section>
+
+<!-- ─── OUTCOMES ──────────────────────────────────────────── -->
+<section class="outcomes">
+  <div class="outcomes-inner">
+    <span class="eyebrow">What You'll Walk Away With</span>
+    <h2 class="display" style="font-size:clamp(26px,3.8vw,44px);color:var(--white);max-width:580px;margin-bottom:0;">
+      Four things most buyers never get — until it's too late.
+    </h2>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">01</div>
+        <div class="outcome-title">What "Ready" Actually Means</div>
+        <p class="outcome-body">Not just pre-approved — financially and competitively positioned to win the right home without sacrificing the future you're building. There's a significant difference. We'll show you exactly where that line is.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">02</div>
+        <div class="outcome-title">A Framework for Choosing the Right Asset</div>
+        <p class="outcome-body">Most lenders approve you for the most house you can qualify for. We help you find the house that fits the life you actually want — including the future you're still saving for.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">03</div>
+        <div class="outcome-title">Why Good Decisions Still Go Wrong</div>
+        <p class="outcome-body">A great decision, poorly executed, can still create a bad outcome. You'll understand what execution quality actually looks like — and what separates buyers who close confidently from buyers who overpay and regret it.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">04</div>
+        <div class="outcome-title">Your Clear, Personalized Next Step</div>
+        <p class="outcome-body">Not a generic handout. A personalized strategy session — built around your life, your goals, and your timeline — that gives you a real picture of what you can own and how it fits your future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTRINE ───────────────────────────────────────────── -->
+<section class="doctrine">
+  <div class="doctrine-inner">
+    <span class="eyebrow">The philosophy behind this event</span>
+    <h2 class="display" style="font-size:clamp(22px,3vw,36px);color:var(--navy);max-width:520px;">We built this event around a simple belief.</h2>
+    <div class="doctrine-list">
+      <div class="doctrine-item">
+        <div class="doctrine-dash"></div>
+        <p class="doctrine-quote">The home is not the goal. The life is the goal.</p>
+      </div>
+      <div class="doctrine-item">
+        <div class="doctrine-dash"></div>
+        <p class="doctrine-quote">Most buyers are approved… but not aligned.</p>
+      </div>
+      <div class="doctrine-item">
+        <div class="doctrine-dash"></div>
+        <p class="doctrine-quote">The industry is still selling the transaction. We are teaching ownership.</p>
+      </div>
+      <div class="doctrine-item">
+        <div class="doctrine-dash"></div>
+        <p class="doctrine-quote">We do not start with houses. We start with your life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── AUDIENCE ───────────────────────────────────────────── -->
+<section class="audience">
+  <div class="audience-inner">
+    <div>
+      <span class="eyebrow">Who This Is For</span>
+      <h2 class="display" style="font-size:clamp(24px,3.4vw,42px);color:var(--navy);line-height:1.15;">
+        If you're thinking about buying a home — this is for you.
+      </h2>
+      <ul class="audience-list">
+        <li>Buyers who haven't started yet and want to do it right from the beginning</li>
+        <li>Buyers who've been outbid or frustrated and want to understand why</li>
+        <li>Buyers who feel like something is missing from every conversation they've had</li>
+        <li>Buyers who want their home to make their financial future stronger, not weaker</li>
+        <li>Anyone who's ever said: "I just want to actually understand this before I commit"</li>
+      </ul>
+    </div>
+    <div class="promise-card">
+      <div class="promise-tag">Our Promise to You</div>
+      <p class="promise-quote">"You will leave this event with more clarity about homeownership than most people get from a full year of searching."</p>
+      <p class="promise-sub">No sales pressure. No mortgage pitch. No homework required. Just the strategy conversation that was long overdue — and completely free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOST SECTION ──────────────────────────────────────── -->
+<section class="host-section">
+  <div class="host-inner">
+    <span class="eyebrow">Your Host</span>
+    <h2 class="display" style="font-size:clamp(24px,3.2vw,40px);color:var(--navy);">Who's leading this event.</h2>
+
+    <div class="toggle-wrap">
+      <div class="toggle-note">Viewing this event as:</div>
+      <div class="toggle-ui">
+        <button class="t-btn active" onclick="switchHost('mlo')" id="btn-mlo">MLO-Hosted Event</button>
+        <button class="t-btn" onclick="switchHost('realtor')" id="btn-realtor">Realtor-Hosted Event</button>
+      </div>
+    </div>
+
+    <!-- MLO HOST PANEL -->
+    <div class="host-panel" id="panel-mlo">
+      <div class="host-card">
+        <div class="host-avatar-col">
+          <div class="host-avatar">ML</div>
+        </div>
+        <div class="host-info">
+          <div class="host-role">Your Host &amp; Mortgage Strategist</div>
+          <div class="host-name">[MLO Full Name]</div>
+          <div class="host-title">[Title] &nbsp;·&nbsp; [Company Name]</div>
+          <p class="host-bio">
+            [Replace with a 2–3 sentence bio focused on your approach and philosophy — not credentials or loan products. 
+            Tell them why you built this system and what you believe about the way buyers deserve to be treated. 
+            Keep it honest and human.]
+          </p>
+        </div>
+        <div class="host-panel-right">
+          <div class="rpanel-block">
+            <div class="rp-label">In Partnership With</div>
+            <div class="rp-name">[Realtor Full Name]</div>
+            <div class="rp-sub">[Brokerage Name]</div>
+          </div>
+          <div class="rpanel-block">
+            <div class="rp-label">Presented By</div>
+            <div class="rp-name">[Company Name]</div>
+          </div>
+          <div class="rpanel-block">
+            <div class="powered-row">
+              <span class="powered-lbl">Powered By</span>
+              <span class="powered-name">The Inspire Group</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REALTOR HOST PANEL -->
+    <div class="host-panel hidden" id="panel-realtor">
+      <div class="host-card">
+        <div class="host-avatar-col">
+          <div class="host-avatar">RH</div>
+        </div>
+        <div class="host-info">
+          <div class="host-role">Your Host &amp; Real Estate Advisor</div>
+          <div class="host-name">[Realtor Full Name]</div>
+          <div class="host-title">[Title] &nbsp;·&nbsp; [Brokerage Name]</div>
+          <p class="host-bio">
+            [Replace with a 2–3 sentence Realtor bio focused on their philosophy around buyer preparation and 
+            why they've chosen to build their business around this system. Tell buyers what makes this agent different 
+            — not their production numbers, but their approach.]
+          </p>
+        </div>
+        <div class="host-panel-right">
+          <div class="rpanel-block">
+            <div class="rp-label">Featuring</div>
+            <div class="rp-name">[MLO Full Name]</div>
+            <div class="rp-sub">Mortgage Strategist<br>[Company Name]</div>
+          </div>
+          <div class="rpanel-block">
+            <div class="rp-label">Presented By</div>
+            <div class="rp-name">[Brokerage Name]</div>
+          </div>
+          <div class="rpanel-block">
+            <div class="powered-row">
+              <span class="powered-lbl">Powered By</span>
+              <span class="powered-name">The Inspire Group</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─────────────────────────────────────────── -->
+<section class="final-cta" id="reserve">
+  <span class="eyebrow" style="color:var(--gold);">Reserve Your Seat</span>
+  <h2 class="final-cta-headline">
+    This Is the Conversation You<br>Wish You'd Had Sooner.
+  </h2>
+  <p class="final-cta-sub">
+    Seating is limited and this event fills quickly. Reserve your spot now — 
+    it costs nothing and could change everything about how you approach 
+    the biggest financial decision of your life.
+  </p>
+  <a href="#" class="btn-gold" style="font-size:13px;padding:20px 60px;">Reserve My Seat — It's Free</a>
+  <p class="final-doctrine">This is not lead generation. This is trust generation.</p>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-main">BUY SMART. OWN BETTER.</div>
+      <div class="footer-brand-system">The Life-Aligned Home Buying System™</div>
+      <div class="footer-brand-org">Powered by The Inspire Group</div>
+    </div>
+    <p class="footer-compliance">
+      This event is for educational purposes only and does not constitute financial, legal, tax, or investment advice. 
+      All examples discussed are illustrative. Individual results vary based on personal financial circumstances. 
+      [MLO Name], NMLS# [XXXX] · [Company Name], NMLS# [XXXX] · Equal Housing Lender.
+    </p>
+  </div>
+</footer>
+
+<script>
+  function switchHost(type) {
+    const mloPanel    = document.getElementById('panel-mlo');
+    const realtorPanel = document.getElementById('panel-realtor');
+    const btnMlo      = document.getElementById('btn-mlo');
+    const btnRealtor  = document.getElementById('btn-realtor');
+
+    if (type === 'mlo') {
+      mloPanel.classList.remove('hidden');
+      realtorPanel.classList.add('hidden');
+      btnMlo.classList.add('active');
+      btnRealtor.classList.remove('active');
+    } else {
+      realtorPanel.classList.remove('hidden');
+      mloPanel.classList.add('hidden');
+      btnRealtor.classList.add('active');
+      btnMlo.classList.remove('active');
+    }
+  }
+</script>
+
+</body>
+</html>
